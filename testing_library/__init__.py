@@ -1,5 +1,6 @@
-"""Простая библиотека тестирования."""
+"""Библиотека автоматизированного тестирования."""
 
-from .test_framework import Test
+from .test_framework import Test, TestResult
+from .test_system import TestSystem
 
-__all__ = ["Test"]
+__all__ = ["Test", "TestResult", "TestSystem"]

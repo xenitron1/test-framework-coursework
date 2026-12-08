@@ -1,4 +1,29 @@
-"""Класс одного теста."""
+"""Классы одного теста и результата тестирования."""
+
+
+class TestResult:
+    """Хранит результат выполнения одного теста."""
+
+    def __init__(self, name, function_name, params, expected, actual, status):
+        """Создаёт объект результата."""
+        self.name = name
+        self.function_name = function_name
+        self.params = params
+        self.expected = expected
+        self.actual = actual
+        self.status = status
+
+    def to_row(self, number):
+        """Возвращает данные результата для таблицы."""
+        return (
+            number,
+            self.name,
+            self.function_name,
+            str(self.params),
+            str(self.expected),
+            str(self.actual),
+            self.status,
+        )
 
 
 class Test:
@@ -25,16 +50,11 @@ class Test:
             self.result = str(error)
             self.status = "Ошибка"
 
-        return self
-
-    def to_row(self, number):
-        """Возвращает данные для строки таблицы."""
-        return (
-            number,
+        return TestResult(
             self.name,
             self.function.__name__,
-            str(self.params),
-            str(self.expected),
-            "-" if self.result is None else str(self.result),
+            self.params,
+            self.expected,
+            self.result,
             self.status,
         )

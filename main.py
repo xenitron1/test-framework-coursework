@@ -1,37 +1,47 @@
-"""Графический интерфейс второй версии."""
+"""Графический интерфейс системы тестирования."""
 
 import tkinter as tk
 from tkinter import ttk
 
 from test_data import create_tests
+from testing_library import TestSystem
 
 
-tests = create_tests()
-"""Текущий набор тестов."""
+system = TestSystem(create_tests())
+"""Объект системы тестирования для графического интерфейса."""
 
 
-def fill_table():
-    """Заполняет таблицу тестами."""
+def fill_table(rows):
+    """Заполняет таблицу переданными строками."""
     for item in table.get_children():
         table.delete(item)
-
-    for number, test in enumerate(tests, start=1):
-        table.insert("", "end", values=test.to_row(number))
+    for row in rows:
+        table.insert("", "end", values=row)
 
 
 def run_tests():
-    """Запускает все тесты и обновляет таблицу."""
-    for test in tests:
-        test.run()
-    fill_table()
+    """Запускает тесты и показывает объекты TestResult."""
+    results = system.run_all()
+    rows = []
+    good = 0
+
+    for number, result in enumerate(results, start=1):
+        rows.append(result.to_row(number))
+        if result.status == "Успешно":
+            good += 1
+
+    fill_table(rows)
+    total_label.config(text=f"Всего тестов: {len(results)}")
+    good_label.config(text=f"Успешно: {good}")
+    bad_label.config(text=f"Ошибок: {len(results) - good}")
 
 
 root = tk.Tk()
 root.title("Тестирование функций")
-root.geometry("900x450")
+root.geometry("950x520")
 
 columns = ("№", "Название", "Функция", "Вход", "Эталон", "Результат", "Статус")
-table = ttk.Treeview(root, columns=columns, show="headings")
+table = ttk.Treeview(root, columns=columns, show="headings", height=12)
 
 for column in columns:
     table.heading(column, text=column)
@@ -39,8 +49,17 @@ for column in columns:
 
 table.pack(fill="both", expand=True, padx=15, pady=15)
 
-button = ttk.Button(root, text="Запустить тесты", command=run_tests)
+button = ttk.Button(root, text="Запустить все тесты", command=run_tests)
 button.pack(pady=10)
 
-fill_table()
+stats = tk.Frame(root)
+stats.pack(pady=5)
+total_label = tk.Label(stats, text="Всего тестов: 0")
+good_label = tk.Label(stats, text="Успешно: 0")
+bad_label = tk.Label(stats, text="Ошибок: 0")
+total_label.pack(side="left", padx=15)
+good_label.pack(side="left", padx=15)
+bad_label.pack(side="left", padx=15)
+
+fill_table(system.get_test_table())
 root.mainloop()
