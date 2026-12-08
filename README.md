@@ -4,3 +4,4 @@
 
 Окно: `python main.py`.
 Меню в консоли: `python console.py`.
+Драйвер: `python test_driver.py`.
