@@ -1,7 +1,6 @@
 # Курсовая по Python
 
-В окне можно запустить тесты и сравнить результат с ожидаемым.
+Библиотека для проверки функций. Команды запускаю из корня проекта.
 
-Окно: `python main.py`.
-Меню в консоли: `python console.py`.
-Драйвер: `python test_driver.py`.
+Установка: `python -m pip install ./library`.
+Окно: `python library/demo/gui.py`.

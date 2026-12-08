@@ -5,7 +5,7 @@ class TestResult:
     """Хранит результат выполнения одного теста."""
 
     def __init__(self, name, function_name, params, expected, actual, status):
-        """Создаёт объект результата."""
+        """Создает объект результата."""
         self.name = name
         self.function_name = function_name
         self.params = params
@@ -14,7 +14,7 @@ class TestResult:
         self.status = status
 
     def to_row(self, number):
-        """Возвращает данные результата для таблицы."""
+        """Возвращает данные результата для строки таблицы."""
         return (
             number,
             self.name,
@@ -22,15 +22,15 @@ class TestResult:
             str(self.params),
             str(self.expected),
             str(self.actual),
-            self.status,
+            self.status
         )
 
 
 class Test:
-    """Хранит данные теста и выполняет его."""
+    """Хранит данные одного теста и выполняет его."""
 
     def __init__(self, name, function, params, expected):
-        """Создаёт тест."""
+        """Создает новый тест."""
         self.name = name
         self.function = function
         self.params = params
@@ -39,13 +39,15 @@ class Test:
         self.status = "Не выполнен"
 
     def run(self):
-        """Запускает тест."""
+        """Запускает тест и возвращает объект TestResult."""
         try:
             self.result = self.function(*self.params)
+
             if self.result == self.expected:
                 self.status = "Успешно"
             else:
                 self.status = "Не пройден"
+
         except Exception as error:
             self.result = str(error)
             self.status = "Ошибка"
@@ -56,5 +58,5 @@ class Test:
             self.params,
             self.expected,
             self.result,
-            self.status,
+            self.status
         )

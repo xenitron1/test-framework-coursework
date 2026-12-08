@@ -1,4 +1,4 @@
-"""Функции для проверки."""
+"""Тестируемые функции."""
 
 
 def add(a, b):
@@ -6,21 +6,23 @@ def add(a, b):
     return a + b
 
 
-def sub(a, b):
+def subtract(a, b):
     """Возвращает разность двух чисел."""
     return a - b
 
 
-def mult(a, b):
+def multiply(a, b):
     """Возвращает произведение двух чисел."""
     return a * b
 
 
-def div(a, b):
+def divide(a, b):
     """Возвращает результат деления."""
+    if b == 0:
+        raise ZeroDivisionError("Деление на ноль")
     return a / b
 
 
-def even(number):
-    """Проверяет число на чётность."""
-    return number % 2 == 0
+def is_even(a):
+    """Проверяет число на четность."""
+    return a % 2 == 0
