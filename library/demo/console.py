@@ -1,10 +1,10 @@
 """Консольный интерфейс системы тестирования для запуска через CMD."""
 
 from testing_library import TestSystem
-from tests import get_tests
+import tests  # Импорт регистрирует классы-наследники Test.
 
 
-system = TestSystem(get_tests())
+system = TestSystem()
 
 
 def show_tests():
@@ -12,13 +12,13 @@ def show_tests():
     print()
     print("ТЕСТОВЫЙ НАБОР")
     print("-" * 90)
-    print("№ | Название | Функция | Вход | Эталон | Результат | Статус")
+    print("№ | Класс | Название | Функция | Вход | Эталон | Результат | Статус")
     print("-" * 90)
 
     for row in system.get_rows():
         print(
             f"{row[0]} | {row[1]} | {row[2]} | {row[3]} | "
-            f"{row[4]} | {row[5]} | {row[6]}"
+            f"{row[4]} | {row[5]} | {row[6]} | {row[7]}"
         )
 
     print("-" * 90)
@@ -31,7 +31,7 @@ def run_tests():
     print()
     print("РЕЗУЛЬТАТЫ ТЕСТИРОВАНИЯ")
     print("-" * 90)
-    print("№ | Название | Функция | Вход | Эталон | Результат | Статус")
+    print("№ | Класс | Название | Функция | Вход | Эталон | Результат | Статус")
     print("-" * 90)
 
     good = 0
@@ -39,7 +39,8 @@ def run_tests():
 
     for number, result in enumerate(results, start=1):
         print(
-            f"{number} | {result.name} | {result.function_name} | "
+            f"{number} | {result.class_name} | {result.name} | "
+            f"{result.function_name} | "
             f"{result.params} | {result.expected} | "
             f"{result.actual} | {result.status}"
         )

@@ -4,10 +4,10 @@ import tkinter as tk
 from tkinter import ttk
 
 from testing_library import TestSystem
-from tests import get_tests
+import tests  # Импорт регистрирует классы-наследники Test.
 
 
-system = TestSystem(get_tests())
+system = TestSystem()
 
 
 def fill_table():
@@ -45,7 +45,7 @@ def run_tests():
 root = tk.Tk()
 
 root.title("Тестирование функций")
-root.geometry("950x520")
+root.geometry("1150x560")
 
 title = tk.Label(
     root,
@@ -54,8 +54,16 @@ title = tk.Label(
 )
 title.pack(pady=15)
 
+classes_label = tk.Label(
+    root,
+    text="Найденные классы: " + ", ".join(system.get_class_names()),
+    wraplength=1100,
+)
+classes_label.pack(padx=15, pady=5)
+
 columns = (
     "№",
+    "Класс теста",
     "Название",
     "Функция",
     "Входные данные",
@@ -69,6 +77,7 @@ for col in columns:
     table.heading(col, text=col)
 
 table.column("№", width=40, anchor="center")
+table.column("Класс теста", width=150, anchor="center")
 table.column("Название", width=140, anchor="center")
 table.column("Функция", width=100, anchor="center")
 table.column("Входные данные", width=130, anchor="center")
