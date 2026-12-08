@@ -15,3 +15,20 @@ python -m venv .venv
 Для запуска из VS Code выбираю интерпретатор `.venv\Scripts\python.exe`.
 В примере с математикой специально есть деление на ноль, чтобы в окне
 было видно, как выглядит непройденный тест.
+
+Как добавить свою проверку в `tests.py`:
+
+```python
+from testing_library import Test
+
+@Test(params=(2, 3), expected=5)
+def check_sum(a, b):
+    return a + b
+```
+
+В драйвере импортирую `tests` и запускаю `TestSystem(tests).run_all()`.
+Для меню вместо `gui.py` можно запустить `library/demo/console.py`
+тем же Python из `.venv`.
+
+ТЗ лежит в `docs/technical_task.rst`. Про последний этап коротко написано
+в `STAGE.md`.
