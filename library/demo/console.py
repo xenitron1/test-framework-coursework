@@ -1,10 +1,10 @@
 """Консольный интерфейс системы тестирования для запуска через CMD."""
 
 from testing_library import TestSystem
-import tests  # Импорт регистрирует классы-наследники Test.
+import tests
 
 
-system = TestSystem()
+system = TestSystem(tests)
 
 
 def show_tests():

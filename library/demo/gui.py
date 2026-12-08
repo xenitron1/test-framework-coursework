@@ -4,10 +4,10 @@ import tkinter as tk
 from tkinter import ttk
 
 from testing_library import TestSystem
-import tests  # Импорт регистрирует классы-наследники Test.
+import tests
 
 
-system = TestSystem()
+system = TestSystem(tests)
 
 
 def fill_table():
@@ -56,7 +56,7 @@ title.pack(pady=15)
 
 classes_label = tk.Label(
     root,
-    text="Найденные классы: " + ", ".join(system.get_class_names()),
+    text=f"Найдено тестов: {len(system.tests)}. Классы: " + ", ".join(system.get_class_names()),
     wraplength=1100,
 )
 classes_label.pack(padx=15, pady=5)

@@ -1,7 +1,7 @@
 """Простой запуск примера тестов."""
 
 from testing_library import TestSystem
-import tests  # Импорт регистрирует классы-наследники Test.
+import tests
 
 
 def print_results(results):
@@ -20,7 +20,7 @@ def print_results(results):
 
 def main():
     """Запускает набор тестов и возвращает код завершения драйвера."""
-    system = TestSystem()
+    system = TestSystem(tests)
     results = system.run_all()
     print_results(results)
     return 0 if all(result.status == "Успешно" for result in results) else 1

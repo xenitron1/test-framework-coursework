@@ -1,4 +1,4 @@
-"""Тесты-классы для функций магазина."""
+"""Тесты для функций магазина."""
 
 from order import (
     get_delivery_price,
@@ -6,23 +6,16 @@ from order import (
     get_order_total,
     get_products_sum,
 )
-from testing_library import Test
+from testing_library import Test, TestCase
 
 
-class ProductsSumTest(Test):
+@Test(name="Стоимость товаров", params=(15000, 3), expected=45000)
+def check_products_sum(price, quantity):
     """Проверяет обычную стоимость товаров."""
-
-    name = "Стоимость товаров"
-    function_name = "get_products_sum"
-    params = (15000, 3)
-    expected = 45000
-
-    def test(self):
-        """Вызывает проверяемую функцию."""
-        return get_products_sum(*self.params)
+    return get_products_sum(price, quantity)
 
 
-class ZeroQuantityTest(Test):
+class ZeroQuantityTest(TestCase):
     """Проверяет нулевое количество."""
 
     name = "Нулевое количество"
@@ -35,7 +28,7 @@ class ZeroQuantityTest(Test):
         return get_products_sum(*self.params)
 
 
-class FreeProductTest(Test):
+class FreeProductTest(TestCase):
     """Проверяет бесплатный товар."""
 
     name = "Бесплатный товар"
@@ -48,7 +41,7 @@ class FreeProductTest(Test):
         return get_products_sum(*self.params)
 
 
-class DiscountTest(Test):
+class DiscountTest(TestCase):
     """Проверяет скидку."""
 
     name = "Скидка 10 процентов"
@@ -61,7 +54,7 @@ class DiscountTest(Test):
         return get_discount(*self.params)
 
 
-class NoDiscountTest(Test):
+class NoDiscountTest(TestCase):
     """Проверяет отсутствие скидки."""
 
     name = "Без скидки"
@@ -74,7 +67,7 @@ class NoDiscountTest(Test):
         return get_discount(*self.params)
 
 
-class FullDiscountTest(Test):
+class FullDiscountTest(TestCase):
     """Проверяет полную скидку."""
 
     name = "Полная скидка"
@@ -87,7 +80,7 @@ class FullDiscountTest(Test):
         return get_discount(*self.params)
 
 
-class DiscountRoundingTest(Test):
+class DiscountRoundingTest(TestCase):
     """Проверяет округление скидки."""
 
     name = "Округление скидки"
@@ -100,7 +93,7 @@ class DiscountRoundingTest(Test):
         return get_discount(*self.params)
 
 
-class PaidDeliveryTest(Test):
+class PaidDeliveryTest(TestCase):
     """Проверяет платную доставку."""
 
     name = "Платная доставка"
@@ -113,7 +106,7 @@ class PaidDeliveryTest(Test):
         return get_delivery_price(*self.params)
 
 
-class FreeDeliveryLimitTest(Test):
+class FreeDeliveryLimitTest(TestCase):
     """Проверяет порог бесплатной доставки."""
 
     name = "Порог бесплатной доставки"
@@ -126,7 +119,7 @@ class FreeDeliveryLimitTest(Test):
         return get_delivery_price(*self.params)
 
 
-class FreeDeliveryTest(Test):
+class FreeDeliveryTest(TestCase):
     """Проверяет доставку выше порога."""
 
     name = "Доставка выше порога"
@@ -139,7 +132,7 @@ class FreeDeliveryTest(Test):
         return get_delivery_price(*self.params)
 
 
-class OrderWithDiscountTest(Test):
+class OrderWithDiscountTest(TestCase):
     """Проверяет заказ со скидкой."""
 
     name = "Заказ со скидкой"
@@ -152,7 +145,7 @@ class OrderWithDiscountTest(Test):
         return get_order_total(*self.params)
 
 
-class DeliveryAfterDiscountTest(Test):
+class DeliveryAfterDiscountTest(TestCase):
     """Проверяет доставку после скидки."""
 
     name = "Доставка после скидки"

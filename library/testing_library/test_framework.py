@@ -1,4 +1,14 @@
-"""Базовый тест и результат его выполнения."""
+"""Декоратор, базовый тест и результат его выполнения."""
+
+
+def Test(function=None, *, name=None, params=(), expected=None):
+    """Помечает функцию или метод для запуска системой тестирования."""
+    def mark(func):
+        """Записывает настройки теста, сохраняя обычный вызов функции."""
+        func.test_settings = (name or func.__name__, params, expected)
+        return func
+
+    return mark if function is None else mark(function)
 
 
 class TestResult:
@@ -37,13 +47,18 @@ class TestResult:
         )
 
 
-class Test:
-    """Базовый класс, от которого наследуются все тесты."""
+class TestCase:
+    """Базовый класс для тестов с методом test()."""
 
     name = "Без названия"
     function_name = "-"
     params = ()
     expected = None
+
+    @property
+    def class_name(self):
+        """Возвращает имя класса теста."""
+        return type(self).__name__
 
     def __init__(self):
         """Создаёт тест с начальным статусом."""
@@ -67,7 +82,7 @@ class Test:
             self.status = "Не пройден"
 
         return TestResult(
-            self.__class__.__name__,
+            self.class_name,
             self.name,
             self.function_name,
             self.params,
@@ -77,14 +92,22 @@ class Test:
         )
 
 
-def get_test_classes():
-    """Возвращает все классы, которые наследуются от Test."""
-    classes = []
+class FunctionTest(TestCase):
+    """Запускает функцию или привязанный к объекту метод с @Test."""
 
-    def collect(parent):
-        for child in parent.__subclasses__():
-            classes.append(child)
-            collect(child)
+    def __init__(self, function, class_name="-"):
+        """Берёт настройки, заданные декоратором."""
+        super().__init__()
+        self.function = function
+        self.function_name = function.__name__
+        self.name, self.params, self.expected = function.test_settings
+        self.owner_name = class_name
 
-    collect(Test)
-    return classes
+    @property
+    def class_name(self):
+        """Возвращает имя класса или прочерк для обычной функции."""
+        return self.owner_name
+
+    def test(self):
+        """Вызывает отмеченную функцию с параметрами теста."""
+        return self.function(*self.params)

@@ -1,16 +1,42 @@
-"""Система запуска тестовых классов."""
+"""Поиск и запуск тестов из указанного модуля."""
 
-from .test_framework import get_test_classes
+from inspect import getmembers, isclass, isfunction, ismethod
+
+from .test_framework import FunctionTest, TestCase
 
 
 class TestSystem:
-    """Находит классы-наследники Test и запускает их."""
+    """Находит в модуле отмеченные тесты и тесты на основе TestCase."""
 
-    def __init__(self):
-        """Создаёт объекты всех найденных тестовых классов."""
-        self.test_classes = get_test_classes()
-        self.tests = [test_class() for test_class in self.test_classes]
+    def __init__(self, module):
+        """Собирает тесты из модуля, например tests.py."""
+        self.tests = []
         self.results = []
+        for item in dict.fromkeys(
+            item for item in vars(module).values() if isclass(item) or isfunction(item)
+        ):
+            if item.__module__ != module.__name__:
+                continue
+            if isclass(item):
+                self._add_class_tests(item)
+            elif hasattr(item, "test_settings"):
+                self.tests.append(FunctionTest(item))
+
+    def _add_class_tests(self, cls):
+        """Добавляет отмеченные методы и обычный тест класса TestCase."""
+        methods = [
+            name for name, method in getmembers(cls)
+            if (isfunction(method) or ismethod(method)) and hasattr(method, "test_settings")
+        ]
+        has_class_test = issubclass(cls, TestCase) and cls.test is not TestCase.test
+        if not methods and not has_class_test:
+            return
+
+        instance = cls()
+        if has_class_test and "test" not in methods:
+            self.tests.append(instance)
+        for name in methods:
+            self.tests.append(FunctionTest(getattr(instance, name), cls.__name__))
 
     def run_all(self):
         """Запускает все найденные тесты."""
@@ -26,17 +52,17 @@ class TestSystem:
             rows.append(
                 (
                     number,
-                    test.__class__.__name__,
+                    test.class_name,
                     test.name,
                     test.function_name,
                     str(test.params),
                     str(test.expected),
-                    "-" if test.result is None else str(test.result),
+                    "-" if test.status == "Не выполнен" else str(test.result),
                     test.status,
                 )
             )
         return rows
 
     def get_class_names(self):
-        """Возвращает названия найденных классов-наследников."""
-        return [test_class.__name__ for test_class in self.test_classes]
+        """Возвращает имена классов, в которых найдены тесты."""
+        return list(dict.fromkeys(test.class_name for test in self.tests if test.class_name != "-"))

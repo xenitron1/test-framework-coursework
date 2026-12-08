@@ -1,12 +1,12 @@
 """Драйвер проверки отдельного проекта с подключённой библиотекой."""
 
 from testing_library import TestSystem
-import tests  # Импорт регистрирует классы-наследники Test.
+import tests
 
 
 def main():
     """Запускает проверки и возвращает код завершения."""
-    system = TestSystem()
+    system = TestSystem(tests)
     results = system.run_all()
     print("ПРОВЕРКА ПРОЕКТА МАГАЗИНА")
     print("Найденные классы:", ", ".join(system.get_class_names()))

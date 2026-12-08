@@ -5,6 +5,6 @@ from setuptools import setup
 
 setup(
     name="testing-library",
-    version="1.0",
+    version="1.1",
     packages=["testing_library"],
 )

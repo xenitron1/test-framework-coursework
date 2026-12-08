@@ -1,36 +1,30 @@
-"""Тесты-классы для математических функций."""
+"""Примеры тестов для математических функций."""
 
 from functions import add, divide, is_even, multiply, subtract
-from testing_library import Test
+from testing_library import Test, TestCase
 
 
-class AdditionTest(Test):
-    """Проверяет сложение."""
-
-    name = "Сложение"
-    function_name = "add"
-    params = (2, 3)
-    expected = 5
-
-    def test(self):
-        """Вызывает функцию сложения."""
-        return add(*self.params)
+@Test(name="Сложение", params=(2, 3), expected=5)
+def check_sum(a, b):
+    """Вызывает функцию сложения."""
+    return add(a, b)
 
 
-class SubtractionTest(Test):
-    """Проверяет вычитание."""
+class MathChecks:
+    """Собирает математические проверки в одном классе."""
 
-    name = "Вычитание"
-    function_name = "subtract"
-    params = (10, 4)
-    expected = 6
-
-    def test(self):
+    @Test(name="Вычитание", params=(10, 4), expected=6)
+    def check_difference(self, a, b):
         """Вызывает функцию вычитания."""
-        return subtract(*self.params)
+        return subtract(a, b)
+
+    @Test
+    def check_division_by_zero(self):
+        """Показывает, как перехватывается исключение при проверке."""
+        return divide(10, 0)
 
 
-class MultiplicationTest(Test):
+class MultiplicationTest(TestCase):
     """Проверяет умножение."""
 
     name = "Умножение"
@@ -43,7 +37,7 @@ class MultiplicationTest(Test):
         return multiply(*self.params)
 
 
-class DivisionTest(Test):
+class DivisionTest(TestCase):
     """Проверяет деление."""
 
     name = "Деление"
@@ -56,7 +50,7 @@ class DivisionTest(Test):
         return divide(*self.params)
 
 
-class EvenNumberTest(Test):
+class EvenNumberTest(TestCase):
     """Проверяет чётное число."""
 
     name = "Чётное число"
@@ -69,7 +63,7 @@ class EvenNumberTest(Test):
         return is_even(*self.params)
 
 
-class OddNumberTest(Test):
+class OddNumberTest(TestCase):
     """Проверяет нечётное число."""
 
     name = "Нечётное число"
